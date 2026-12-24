@@ -10,7 +10,7 @@ ls /signing/*.rpm | head -1 | grep -q '\.rpm$'
 
 dnf -y -q install rpm-sign pinentry
 
-mkdir -pm 700 /root/.gnupg
+install -d -m 700 /root/.gnupg
 echo allow-loopback-pinentry > /root/.gnupg/gpg-agent.conf
 gpg --batch --pinentry-mode loopback \
     --passphrase "${GPG_PASSPHRASE}" \
